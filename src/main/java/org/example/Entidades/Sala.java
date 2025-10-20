@@ -1,0 +1,51 @@
+package org.example.Entidades;
+
+import lombok.Getter;
+import lombok.Setter;
+
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Objects;
+
+@Getter
+@Setter
+
+public class Sala implements Serializable {
+    private final String numero;
+    private final String tipo;
+    private Departamento departamento;
+    private List<Cita> citas = new ArrayList<>();
+
+    public Sala(String numero, String tipo, Departamento departamento){
+        this.numero = validarString(numero, "El numero de sala no puede ser nulo");
+        this.tipo = validarString(tipo, "El tipo no puede ser nulo");
+        this.departamento = Objects.requireNonNull(departamento, "El departamento no puede ser nulo");
+    }
+
+    public void addCita(Cita cita) {
+        this.citas.add(cita);
+    }
+
+    public List<Cita> getCitas() {
+        return Collections.unmodifiableList(new ArrayList<>(citas));
+    }
+    private String validarString(String valor, String mensajeError) {
+        Objects.requireNonNull(valor, mensajeError);
+        if (valor.trim().isEmpty()) {
+            throw new IllegalArgumentException(mensajeError);
+        }
+        return valor;
+    }
+
+    @Override
+    public String toString() {
+        return "Sala{" +
+                "numero='" + numero + '\'' +
+                ", tipo='" + tipo + '\'' +
+                ", departamento=" + departamento.getNombre() +
+                '}';
+    }
+
+}
